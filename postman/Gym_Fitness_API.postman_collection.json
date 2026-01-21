@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "Gym/Fitness Center API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "List members (filter + pagination)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/members?gender=Male&sort=join_date&order=desc&page=1&pageSize=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","members"],
+              "query": [
+                {"key":"gender","value":"Male"},
+                {"key":"sort","value":"join_date"},
+                {"key":"order","value":"desc"},
+                {"key":"page","value":"1"},
+                {"key":"pageSize","value":"5"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Read member by id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/members/1", "host": ["{{baseUrl}}"], "path": ["api","members","1"] }
+          }
+        },
+        {
+          "name": "Create member",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Aisha\",\n  \"last_name\": \"Khan\",\n  \"email\": \"aisha.khan@gym.com\",\n  \"phone\": \"1111111111\",\n  \"gender\": \"Female\",\n  \"date_of_birth\": \"1999-09-09\",\n  \"join_date\": \"2024-04-05\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/members", "host": ["{{baseUrl}}"], "path": ["api","members"] }
+          }
+        },
+        {
+          "name": "Batch create members",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\"first_name\":\"Leo\",\"last_name\":\"Das\",\"email\":\"leo.das@gym.com\"},\n  {\"first_name\":\"Mina\",\"last_name\":\"Roy\",\"email\":\"mina.roy@gym.com\"}\n]"
+            },
+            "url": { "raw": "{{baseUrl}}/api/members/batch", "host": ["{{baseUrl}}"], "path": ["api","members","batch"] }
+          }
+        },
+        {
+          "name": "Patch member",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"1231231234\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/members/1", "host": ["{{baseUrl}}"], "path": ["api","members","1"] }
+          }
+        },
+        {
+          "name": "Delete member (example)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/members/999", "host": ["{{baseUrl}}"], "path": ["api","members","999"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trainers",
+      "item": [
+        {
+          "name": "List trainers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/trainers?search=verma", "host": ["{{baseUrl}}"], "path": ["api","trainers"], "query": [{"key":"search","value":"verma"}] }
+          }
+        },
+        {
+          "name": "Create trainer",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Sara\",\n  \"last_name\": \"Ali\",\n  \"specialization\": \"Pilates\",\n  \"email\": \"sara.trainer@gym.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/trainers", "host": ["{{baseUrl}}"], "path": ["api","trainers"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Memberships",
+      "item": [
+        {
+          "name": "List memberships (price filter)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/memberships?min_price=50&sort=price&order=desc", "host": ["{{baseUrl}}"], "path": ["api","memberships"], "query": [{"key":"min_price","value":"50"},{"key":"sort","value":"price"},{"key":"order","value":"desc"}] }
+          }
+        },
+        {
+          "name": "Create membership plan",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Weekend Plan\",\n  \"duration_months\": 1,\n  \"price\": 25\n}" },
+            "url": { "raw": "{{baseUrl}}/api/memberships", "host": ["{{baseUrl}}"], "path": ["api","memberships"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Member Memberships",
+      "item": [
+        {
+          "name": "List member memberships (active_on)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/member-memberships?active_on=2024-04-01", "host": ["{{baseUrl}}"], "path": ["api","member-memberships"], "query": [{"key":"active_on","value":"2024-04-01"}] }
+          }
+        },
+        {
+          "name": "Create member membership",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"member_id\": 1,\n  \"membership_id\": 1,\n  \"start_date\": \"2024-04-06\",\n  \"end_date\": \"2024-05-05\",\n  \"status\": \"active\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/member-memberships", "host": ["{{baseUrl}}"], "path": ["api","member-memberships"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "List classes",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/classes?search=hiit", "host": ["{{baseUrl}}"], "path": ["api","classes"], "query": [{"key":"search","value":"hiit"}] }
+          }
+        },
+        {
+          "name": "Create class",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"class_name\": \"Boxing\",\n  \"description\": \"Beginner boxing fundamentals\",\n  \"capacity\": 18\n}" },
+            "url": { "raw": "{{baseUrl}}/api/classes", "host": ["{{baseUrl}}"], "path": ["api","classes"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Class Schedule",
+      "item": [
+        {
+          "name": "List schedule (date range)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/class-schedule?date_from=2024-04-01&date_to=2024-04-04", "host": ["{{baseUrl}}"], "path": ["api","class-schedule"], "query": [{"key":"date_from","value":"2024-04-01"},{"key":"date_to","value":"2024-04-04"}] }
+          }
+        },
+        {
+          "name": "Create schedule item",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"class_id\": 1,\n  \"trainer_id\": 2,\n  \"schedule_date\": \"2024-04-05\",\n  \"start_time\": \"07:00\",\n  \"end_time\": \"08:00\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/class-schedule", "host": ["{{baseUrl}}"], "path": ["api","class-schedule"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Class Enrollments",
+      "item": [
+        {
+          "name": "List enrollments",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/class-enrollments?schedule_id=1", "host": ["{{baseUrl}}"], "path": ["api","class-enrollments"], "query": [{"key":"schedule_id","value":"1"}] }
+          }
+        },
+        {
+          "name": "Create enrollment (capacity checked)",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": { "mode": "raw", "raw": "{\n  \"schedule_id\": 1,\n  \"member_id\": 2\n}" },
+            "url": { "raw": "{{baseUrl}}/api/class-enrollments", "host": ["{{baseUrl}}"], "path": ["api","class-enrollments"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Active members on a date",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/reports/active-members?active_on=2024-04-01", "host": ["{{baseUrl}}"], "path": ["api","reports","active-members"], "query": [{"key":"active_on","value":"2024-04-01"}] }
+          }
+        },
+        {
+          "name": "Class attendance (date range)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/reports/class-attendance?date_from=2024-04-01&date_to=2024-04-04", "host": ["{{baseUrl}}"], "path": ["api","reports","class-attendance"], "query": [{"key":"date_from","value":"2024-04-01"},{"key":"date_to","value":"2024-04-04"}] }
+          }
+        },
+        {
+          "name": "Revenue by membership (active)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/reports/membership-revenue?status=active", "host": ["{{baseUrl}}"], "path": ["api","reports","membership-revenue"], "query": [{"key":"status","value":"active"}] }
+          }
+        },
+        {
+          "name": "Trainer load (date range)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/reports/trainer-load?date_from=2024-04-01&date_to=2024-04-30", "host": ["{{baseUrl}}"], "path": ["api","reports","trainer-load"], "query": [{"key":"date_from","value":"2024-04-01"},{"key":"date_to","value":"2024-04-30"}] }
+          }
+        }
+      ]
+    }
+  ]
+}
